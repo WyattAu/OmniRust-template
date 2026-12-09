@@ -42,6 +42,17 @@ tracing-subscriber = { version = "0.3", features = ["env-filter"] }
 criterion = "0.7"
 proptest = "1"
 
+# Estate release profile canon (OMNI-CORE "Release profile canon"): the
+# required trio in release, cheap optimization in dev, symbols on benches.
 [profile.release]
 lto = "thin"
 codegen-units = 1
+strip = true
+
+[profile.dev]
+# Faster iteration builds; debuginfo and debug assertions stay on.
+opt-level = 1
+
+[profile.bench]
+# Benches are optimized; keep symbols so perf output is readable.
+debug = true

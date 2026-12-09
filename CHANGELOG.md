@@ -9,5 +9,8 @@ projects.
 
 ### Added
 
+- Release profile canon: `strip = true` joins the release trio, plus
+  `[profile.dev] opt-level = 1` and `[profile.bench] debug = true`.
+  (OMNI-CORE "Release profile canon", audit 2026-12-09)
 - Initial scaffold: monorepo layout, gates, devcontainers (image + nix),
   release flow. (ADR-0001, ADR-0002)
