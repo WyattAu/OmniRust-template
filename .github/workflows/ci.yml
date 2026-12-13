@@ -22,7 +22,7 @@ concurrency:
 
 jobs:
   quality:
-    uses: WyattAu/engineering-standards/.github/workflows/rust-kit.yml@8ecafe81296fb6d06e9a58e968d7eb64ffdf63db
+    uses: WyattAu/engineering-standards/.github/workflows/rust-kit.yml@kit-v1
     with:
       tier: a
       all-features: true
