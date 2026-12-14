@@ -29,6 +29,10 @@ allow = [
 confidence-threshold = 0.93
 
 [bans]
+# One crypto provider per workspace (ADR-0033): rustls uses ring by default;
+# never let openssl and aws-lc coexist (aws-lc's libcrypto shadows system
+# OpenSSL at link time, PITFALLS.md). cargo-deny cannot express XOR, so this
+# is a review rule with the recipe recorded in the canon.
 multiple-versions = "warn"
 wildcards = "deny"
 
