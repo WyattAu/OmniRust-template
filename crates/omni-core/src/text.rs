@@ -2,6 +2,7 @@
 //! `Err`, never panics; REQ-101 (security): parsing bounds memory use via a
 //! hard length cap.
 
+use alloc::borrow::ToOwned;
 use alloc::string::String;
 
 /// Hard upper bound — parsing must not allocate unbounded strings (REQ-101).

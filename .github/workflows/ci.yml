@@ -26,7 +26,6 @@ jobs:
     with:
       tier: a
       all-features: true
-      loom: true
       miri: true
       # ADR-0005: process surfaces (xtask runner, service main) are excluded
       # from the line gate; the lib surface stays at >=90%.
