@@ -39,9 +39,11 @@ done
 
 python3 - <<'PYEMIT' >"$CURRENT"
 import json
+import os
 import pathlib
 
-root = pathlib.Path("target/criterion")
+# Criterion writes under the target dir, wherever CARGO_TARGET_DIR points.
+root = pathlib.Path(os.environ.get("CARGO_TARGET_DIR", "target")) / "criterion"
 rows = []
 for estimates in sorted(root.glob("*/current/estimates.json")):
     meta = json.loads((estimates.parent / "benchmark.json").read_text())
