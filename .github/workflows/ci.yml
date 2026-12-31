@@ -71,14 +71,20 @@ jobs:
           persist-credentials: false
 
       - uses: dtolnay/rust-toolchain@89b12181fb390509a0842a86cc55eeb8eb928c1d # stable
+        with:
+          toolchain: stable
       - run: cargo check --workspace --all-features --locked
       - run: cargo test --workspace --all-features --locked
 
       - uses: dtolnay/rust-toolchain@89b12181fb390509a0842a86cc55eeb8eb928c1d # stable
+        with:
+          toolchain: stable
       - run: cargo check --workspace --all-features --locked
       - run: cargo test --workspace --all-features --locked
 
       - uses: dtolnay/rust-toolchain@89b12181fb390509a0842a86cc55eeb8eb928c1d # stable
+        with:
+          toolchain: stable
       - run: cargo check --workspace --all-features --locked
       - run: cargo test --workspace --all-features --locked
 
@@ -94,6 +100,8 @@ jobs:
           persist-credentials: false
 
       - uses: dtolnay/rust-toolchain@89b12181fb390509a0842a86cc55eeb8eb928c1d # stable
+        with:
+          toolchain: stable
       - run: make bench
 
   # Loop 3: determinism verification - blocking since it stayed green for a
@@ -109,6 +117,8 @@ jobs:
           persist-credentials: false
 
       - uses: dtolnay/rust-toolchain@89b12181fb390509a0842a86cc55eeb8eb928c1d # stable
+        with:
+          toolchain: stable
       - run: make repro
 
   # Phase 1 of copier adoption (ADR-0001, engineering-standards): copying this
@@ -139,6 +149,8 @@ jobs:
     steps:
       - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
       - uses: dtolnay/rust-toolchain@433b34784f5b975f1a98afdfcd8723899f9db394 # nightly 2026-12-13
+        with:
+          toolchain: nightly-2026-12-13
       - uses: Swatinem/rust-cache@f13886b937689c021905a6b90929199931d60db1 # v2.8.1
       - name: install cargo-fuzz
         run: cargo install --locked cargo-fuzz
