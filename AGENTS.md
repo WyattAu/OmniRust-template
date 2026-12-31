@@ -16,11 +16,21 @@ Project: **OmniRust-template** — a member of the WyattAu Omni template family.
 
 ## Stack
 
-$2
+- Cargo workspace — `cargo build --workspace --all-features --locked`; `Cargo.toml` / `Cargo.lock` are the source of truth
+- Toolchain crates in the flake dev shell: `cargo-nextest`, `cargo-llvm-cov`, `cargo-deny`, `cargo-vet`, `cargo-mutants`, `cargo-semver-checks`, `cargo-audit`, `cargo-fuzz`
+- `make` wraps cargo + `scripts/*`; CI runs the same commands via the estate reusable workflow (tier A)
 
 ## Commands
 
-$3
+- `make build` (`cargo build --workspace --all-features --locked`)
+- `make test` (`cargo nextest run --workspace --all-features --locked`)
+- `make lint` (`cargo clippy --workspace --all-features --locked -- -D warnings`)
+- `make fmt` / `make fmt-check` (`cargo fmt --all` / `cargo fmt --all --check`)
+- `make coverage` (`./scripts/coverage.sh`)
+- `make mutants` (`./scripts/mutants.sh`)
+- `make vet` (`cargo vet check`) / `make semver` (`./scripts/semver-check.sh`)
+- `make docs` (`./scripts/docs.sh`)
+- `make contract` (`./scripts/check-contract.sh`)
 
 - `make bench` (perf budget vs committed baseline) / `make bench-update`
 
